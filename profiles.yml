@@ -1,0 +1,21 @@
+thelook_ecommerce:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+
+      # Replace this with your Google Cloud Project ID (e.g., 'portfolio-analytics-project')
+      project: [project-ee126e60-490f-4c7e-a07]
+
+      # The dataset where your dbt models will be built
+      dataset: thelook_analytics
+
+      threads: 4
+
+      # The absolute path to your downloaded Service Account JSON key
+      # Alternatively, you can place the key in this folder and reference it like: ./service-account.json
+      keyfile: ./service-account.json
+
+      # Specify the location of your BigQuery dataset (e.g., US or EU)
+      location: US
